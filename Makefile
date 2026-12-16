@@ -2,7 +2,7 @@
 ## Ballet Makefile
 ##
 
-CC	=	gcc
+CC	=	epiclang
 
 SRC	=	source_files/main.c \
 		source_files/window_maker.c \
