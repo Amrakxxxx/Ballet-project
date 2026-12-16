@@ -7,13 +7,14 @@
 
 void game_display(sfRenderWindow *window, game_t *game)
 {
-    sfVector2f scale_2 = {2, 2};
+    sfColor grey = sfColor_fromRGBA(48, 48, 48, 78);
 
-    if (game->scene_local == EXPLORATION)
-        game->assets.manif_t = sfTexture_createFromFile("Assets/manif_random.jpg", NULL);
-        game->assets.manif = sfSprite_create(game->assets.manif_t);
-        sfSprite_setScale(game->assets.manif, scale_2);
-        sfRenderWindow_clear(window, sfBlack);
-        sfRenderWindow_drawSprite(window, game->assets.manif, NULL);
-        sfRenderWindow_display(window);
+    sfRenderWindow_clear(game->window, sfBlack);
+    if (game->scene_local == TITLE_SCREEN) {
+        sfRenderWindow_clear(window, grey);
+        sfRenderWindow_drawSprite(game->window, game->assets.fam_chibi, NULL);
+        sfRenderWindow_drawSprite(window, game->assets.play_text, NULL);
+        sfRenderWindow_drawText(game->window, game->assets.title_game, NULL);
+    }
+    sfRenderWindow_display(window);
 }

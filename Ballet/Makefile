@@ -8,6 +8,7 @@ SRC	=	source_files/main.c \
 		source_files/window_maker.c \
 		source_files/game_display.c \
 		source_files/game_sys.c \
+		source_files/assets_init.c \
 
 OBJ	=	$(SRC:.c=.o)
 

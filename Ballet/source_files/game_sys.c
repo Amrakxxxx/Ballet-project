@@ -5,33 +5,37 @@
 
 #include "../include/source header.h"
 
-int game_init(game_t *game)
-{
-    sfVector2f scale_2 = {2, 2};
-
-    game->assets.manif_t = sfTexture_createFromFile("Assets/manif_random.jpg", NULL);
-    if (game->assets.manif_t == NULL)
-        return (84);
-    game->assets.manif = sfSprite_create(game->assets.manif_t);
-    if (game->assets.manif == NULL)
-        return (84);
-    sfSprite_setScale(game->assets.manif, scale_2);
-    return (0);
-}
-
 //Take actions while taking scenes and window conditions into account
 int window_actions(sfRenderWindow *window, game_t *game)
 {
     sfEvent event;
 
     while (sfRenderWindow_pollEvent(window, &event)) {
-        if (((event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape)
-        || event.type == sfEvtClosed)
+        if (event.type == sfEvtClosed)
+            sfRenderWindow_close(game->window);
+        if ((event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape)
         && game->scene_local == TITLE_SCREEN) {
             sfRenderWindow_close(window);
         }
         if (event.type == sfEvtKeyPressed && event.key.code == sfKeyEnter)
             game->scene_local = EXPLORATION;
     }
+    return (0);
+}
+
+void game_destroy_assets(game_t *game)
+{
+    sfSprite_destroy(game->assets.play_text);
+    sfTexture_destroy(game->assets.play_text_t);
+}
+
+int game_init(game_t *game)
+{
+    if (play_text_init(game) == 84)
+        return (84);
+    if (fam_img_init(game) == 84)
+        return (84);
+    if (title_init(game) == 84)
+        return (84);
     return (0);
 }

@@ -32,8 +32,12 @@ typedef enum scenes_s {
 
 //Assets
 typedef struct assets_s {
-    sfTexture *manif_t;
-    sfSprite *manif;
+    sfTexture *play_text_t;
+    sfSprite *play_text;
+    sfTexture *fam_chibi_t;
+    sfSprite *fam_chibi;
+    sfFont *font;
+    sfText *title_game;
 } assets_t;
 
 //Game strcuture
@@ -44,8 +48,15 @@ typedef struct game_s {
 } game_t;
 
 //Fonctions
+//Fonctions systeme
 int window_maker(game_t *game);
 void game_display(sfRenderWindow *window, game_t *game);
 int window_actions(sfRenderWindow *window, game_t *game);
+int game_init(game_t *game);
+
+//Fonctions d'assets loading and settings
+int play_text_init(game_t *game);
+int fam_img_init(game_t *game);
+int title_init(game_t *game);
 
 #endif /* !BALLET_H */
