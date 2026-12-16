@@ -17,16 +17,20 @@ int window_actions(sfRenderWindow *window, game_t *game)
         && game->scene_local == TITLE_SCREEN) {
             sfRenderWindow_close(window);
         }
-        if (event.type == sfEvtKeyPressed && event.key.code == sfKeyEnter)
+        if (event.type == sfEvtKeyPressed && event.key.code == sfKeyEnter) {
             game->scene_local = EXPLORATION;
+            game->change = true;
+        }
     }
     return (0);
 }
 
-void game_destroy_assets(game_t *game)
+void title_screen_destroy_assets(game_t *game)
 {
     sfSprite_destroy(game->assets.play_text);
+    sfSprite_destroy(game->assets.fam_chibi);
     sfTexture_destroy(game->assets.play_text_t);
+    sfTexture_destroy(game->assets.fam_chibi_t);
 }
 
 int game_init(game_t *game)

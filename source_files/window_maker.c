@@ -17,6 +17,10 @@ int window_maker(game_t *game)
     while (sfRenderWindow_isOpen(game->window)) {
         window_actions(game->window, game);
         game_display(game->window, game);
+        if (game->scene_local == EXPLORATION && game->change == true) {
+            title_screen_destroy_assets(game);
+            game->change = false;
+        }
     }
     sfRenderWindow_destroy(game->window);
     return (0);

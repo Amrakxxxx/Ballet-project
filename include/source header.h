@@ -14,6 +14,8 @@
 
 //Librairies
     #include <stdio.h>
+    #include <stdlib.h>
+    #include <stdbool.h>
     #include <time.h>
 
 //CSFML imports
@@ -33,9 +35,11 @@ typedef enum scenes_s {
 //Assets
 typedef struct assets_s {
     sfTexture *play_text_t;
-    sfSprite *play_text;
     sfTexture *fam_chibi_t;
+    sfTexture *grass_tile_t;
     sfSprite *fam_chibi;
+    sfSprite *play_text;
+    sfSprite *grass_tile;
     sfFont *font;
     sfText *title_game;
 } assets_t;
@@ -45,6 +49,7 @@ typedef struct game_s {
     scenes_t scene_local;
     assets_t assets;
     sfRenderWindow *window;
+    bool change;
 } game_t;
 
 //Fonctions
@@ -58,5 +63,7 @@ int game_init(game_t *game);
 int play_text_init(game_t *game);
 int fam_img_init(game_t *game);
 int title_init(game_t *game);
+void title_screen_destroy_assets(game_t *game);
+int world_init(game_t *game);
 
 #endif /* !BALLET_H */
