@@ -23,7 +23,7 @@ all: $(OBJ)
 	mv $(OBJ) build/
 
 clean:
-	rm -f $(OBJ)
+	rm -f build/*.o
 
 fclean: clean
 	rm -f $(NAME)
